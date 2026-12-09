@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damian Detailing | Mobile Auto Detailing in Livermore, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f4f7f9; --surface:#ffffff; --ink:#0e2230; --muted:#4b6272; --line:#d5e0e7;
+  --paint:#1c5d8f; --paint-deep:#0f3a5c; --wax:#e9b52f; --on-paint:#ffffff;
+  --head:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0a1620; --surface:#12232f; --ink:#e8f1f6; --muted:#9fb5c3; --line:#223b4b;
+    --paint:#4a9bd6; --paint-deep:#0f3a5c; --wax:#f0c24a; --on-paint:#06141d;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1620; --surface:#12232f; --ink:#e8f1f6; --muted:#9fb5c3; --line:#223b4b;
+  --paint:#4a9bd6; --paint-deep:#0f3a5c; --wax:#f0c24a; --on-paint:#06141d;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font:800 1.3rem var(--head);text-decoration:none}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--paint);color:var(--on-paint);padding:.85rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:var(--body)}
+.btn:hover{background:var(--paint-deep);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:center;padding:2rem 0 4rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:34ch;margin:1.2rem 0 1.6rem;font-size:1.15rem}
+.rating{margin-top:1.4rem;color:var(--muted);font-size:.95rem}
+.rating b{color:var(--ink)}
+/* paint slider */
+.panel{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.layer{position:absolute;inset:0}
+.after{background:
+  radial-gradient(ellipse 60% 35% at 30% 20%,rgba(255,255,255,.75),transparent 70%),
+  linear-gradient(160deg,#3b8fd0 0%,#1c5d8f 45%,#0b2c47 100%)}
+.before{clip-path:inset(0 50% 0 0);background:
+  repeating-conic-gradient(from 0deg at 28% 40%,rgba(255,255,255,.07) 0 4deg,rgba(0,0,0,.07) 4deg 9deg),
+  repeating-conic-gradient(from 40deg at 70% 65%,rgba(255,255,255,.06) 0 5deg,rgba(0,0,0,.08) 5deg 11deg),
+  linear-gradient(160deg,#5f7a8e 0%,#47627a 50%,#2e4558 100%)}
+.tag{position:absolute;bottom:.9rem;padding:.3rem .8rem;border-radius:999px;background:rgba(6,20,29,.7);color:#fff;font-size:.85rem}
+.tag.l{left:.9rem}.tag.r{right:.9rem}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--wax);pointer-events:none}
+.handle::after{content:"";position:absolute;top:50%;left:50%;width:2.4rem;height:2.4rem;margin:-1.2rem;border-radius:50%;background:var(--wax);box-shadow:0 0 0 4px rgba(0,0,0,.18)}
+.panel input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.panel:focus-within{outline:3px solid var(--wax);outline-offset:3px}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1.6rem;letter-spacing:-.01em}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.svc h3{font-size:1.4rem;margin-bottom:.5rem}
+.svc p{color:var(--muted);margin:.4rem 0 1rem}
+.price{font-weight:500}
+.note{color:var(--muted);font-size:.9rem;margin-top:1.2rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:s}
+.how div{counter-increment:s}
+.how div::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--wax);color:#0e2230;font:800 1rem var(--head);margin-bottom:.7rem}
+.how h3{font-size:1.2rem;margin-bottom:.3rem}
+.how p{margin:0;color:var(--muted)}
+form{display:grid;gap:1rem;max-width:560px}
+label{display:grid;gap:.3rem;font-weight:500}
+input[type=text],input[type=tel],input[type=email],select,textarea{font:inherit;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:96px}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .hero,.services,.how{grid-template-columns:1fr}
+  nav a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Damian Detailing</a>
+    <nav><a href="#services">Services</a><a href="#how">How it works</a><a class="btn" href="#quote">Get a quote</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Detailing that comes to your driveway.</h1>
+        <p>Mobile interior and exterior detailing, paint correction, and ceramic coating in Livermore and the Tri-Valley.</p>
+        <a class="btn" href="#quote">Request a quote</a>
+        <div class="rating"><b>5.0 stars</b> from 24 Google reviews</div>
+      </div>
+      <div>
+        <div class="panel" id="panel">
+          <div class="layer after"></div>
+          <div class="layer before" id="before"></div>
+          <span class="tag l">Before: swirls and haze</span>
+          <span class="tag r">After: corrected gloss</span>
+          <div class="handle" id="handle"></div>
+          <input type="range" min="0" max="100" value="50" id="slider" aria-label="Compare paint before and after correction">
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2>What I do</h2>
+      <div class="services">
+        <article class="svc">
+          <h3>Full detail</h3>
+          <p>Interior and exterior cleaning, done where your car is parked. Vacuuming, upholstery, dashboard and vents, plus a hand wash and finish.</p>
+          <div class="price">Typically $220–$440</div>
+        </article>
+        <article class="svc">
+          <h3>Paint correction</h3>
+          <p>Removes swirl marks, light scratches, water spots, and oxidation so the paint reflects like new.</p>
+          <div class="price">Quoted by vehicle and paint condition</div>
+        </article>
+        <article class="svc">
+          <h3>Ceramic coating</h3>
+          <p>A durable protective layer over corrected paint. Easier washing, deeper gloss, and protection from the elements.</p>
+          <div class="price">Typically $600–$2,000</div>
+        </article>
+      </div>
+      <p class="note">Prices are estimates. Every vehicle is quoted individually.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="how">
+        <div><h3>Send your details</h3><p>Tell me the vehicle, what you need, and add photos if you have them.</p></div>
+        <div><h3>Get your quote</h3><p>I reply with a price and the next open day.</p></div>
+        <div><h3>I come to you</h3><p>Home or work. You don&rsquo;t need to be there while I work.</p></div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <h2>Request a quote</h2>
+      <form id="qform">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Vehicle (year, make, model)<input type="text" name="vehicle" required></label>
+        <label>Service
+          <select name="service">
+            <option>Full detail</option>
+            <option>Interior only</option>
+            <option>Exterior only</option>
+            <option>Paint correction</option>
+            <option>Ceramic coating</option>
+          </select>
+        </label>
+        <label>Anything else?<textarea name="notes"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Damian Detailing</strong> &middot; Livermore, CA &middot; Serving the Tri-Valley
+  </footer>
+</div>
+
+<script>
+(function(){
+  var s=document.getElementById('slider'),b=document.getElementById('before'),h=document.getElementById('handle');
+  function set(v){b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';h.style.left=v+'%';}
+  s.addEventListener('input',function(){set(s.value);});
+  set(50);
+
+  // TODO: replace with Damian's real email address
+  var TO='damian@example.com';
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(e.target);
+    var body='Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nVehicle: '+f.get('vehicle')+'\nService: '+f.get('service')+'\n\n'+f.get('notes');
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Quote request: '+f.get('service'))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
