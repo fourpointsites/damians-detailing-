@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Damian Detailing</title>
+<meta name="description" content="Request a quote from Damian Detailing in Livermore, CA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html">Damian Detailing</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a class="btn" href="contact.html" aria-current="page">Get a quote</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Request a quote</h1>
+    <p>Tell me about your car and I&rsquo;ll reply with a price and the next open day.</p>
+  </div>
+
+  <div class="contact-layout">
+    <form id="qform">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Vehicle (year, make, model)<input type="text" name="vehicle" required></label>
+      <label>City or ZIP code<input type="text" name="location" required></label>
+      <label>Service
+        <select name="service">
+          <option>Full detail</option>
+          <option>Interior only</option>
+          <option>Exterior only</option>
+          <option>Paint correction</option>
+          <option>Ceramic coating</option>
+        </select>
+      </label>
+      <label>Anything else?<textarea name="notes"></textarea></label>
+      <button class="btn" type="submit">Send request</button>
+    </form>
+
+    <aside class="card">
+      <h3>Details</h3>
+      <!-- TODO: add Damian's real phone number and email -->
+      <p><strong>Location:</strong> Livermore, CA<br><strong>Service area:</strong> The Tri-Valley</p>
+      <p><strong>Phone:</strong> (add number)<br><strong>Email:</strong> (add email)</p>
+      <p>Tip: photos of the paint and interior help me quote accurately. Mention them in your message.</p>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>Damian Detailing</strong><br>Livermore, CA &middot; Serving the Tri-Valley</div>
+  <nav>
+    <a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+  </nav>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
